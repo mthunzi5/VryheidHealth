@@ -17,6 +17,15 @@ ROLE_CHOICES = [
     (ROLE_PATIENT, 'Patient'),
 ]
 
+SPECIALTY_CHOICES = [
+    ('', 'Select Specialty (Optional)'), # Default empty choice for optional field
+    ('Cardiology', 'Cardiology - Heart and cardiovascular health specialists.'),
+    ('Respiratory', 'Respiratory - Lung and respiratory system care.'),
+    ('Orthopedics', 'Orthopedics - Bone and joint specialists.'),
+    ('Pharmacy', 'Pharmacy - Medication and prescription services.'),
+    ('Physiotherapy', 'Physiotherapy - Movement and physical function specialists.'),
+]
+
 db = SQLAlchemy()
 
 class User(UserMixin, db.Model):
@@ -28,7 +37,7 @@ class User(UserMixin, db.Model):
     phone = db.Column(db.String(32), nullable=True)
     role = db.Column(db.String(32), nullable=False)
     specialty = db.Column(db.String(120), nullable=True)
-    password_hash = db.Column(db.String(128), nullable=False)
+    password_hash = db.Column(db.String(255), nullable=False) # Increased length for modern bcrypt hashes
     created_at = db.Column(db.DateTime, default=lambda: datetime.now(timezone.utc))
 
     patient_file = db.relationship('PatientFile', back_populates='patient', uselist=False, foreign_keys='PatientFile.patient_id')
@@ -64,7 +73,7 @@ class User(UserMixin, db.Model):
 class PatientFile(db.Model):
     __tablename__ = 'patient_files'
     id = db.Column(db.Integer, primary_key=True)
-    patient_id = db.Column(db.Integer, db.ForeignKey('users.id'), unique=True, nullable=False)
+    patient_id = db.Column(db.Integer, db.ForeignKey('users.id'), unique=True, nullable=True)
     id_number = db.Column(db.String(64), unique=True, nullable=False)
     name = db.Column(db.String(120), nullable=False)
     contact = db.Column(db.String(64), nullable=True)
@@ -110,7 +119,7 @@ class Appointment(db.Model):
 
     patient = db.relationship('User', foreign_keys=[patient_id], back_populates='appointments')
     doctor = db.relationship('User', foreign_keys=[doctor_id], back_populates='doctor_appointments')
-
+    
     def __repr__(self):
         return f'<Appointment {self.id} status={self.status}>'
 

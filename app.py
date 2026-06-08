@@ -82,17 +82,28 @@ def register():
         return redirect(url_for('dashboard'))
     form = RegisterForm()
     if form.validate_on_submit():
-        if User.query.filter((User.email == form.email.data) | (User.id_number == form.id_number.data)).first():
+        id_num = form.id_number.data.strip()
+        email_data = form.email.data.strip() if form.email.data else None
+        
+        if User.query.filter((User.email == email_data) | (User.id_number == id_num)).first():
             flash('A user with that email or ID already exists.', 'warning')
         else:
-            patient = User(id_number=form.id_number.data.strip(), email=form.email.data.strip() if form.email.data else None,
+            patient = User(id_number=id_num, email=email_data,
                            name=form.name.data.strip(), phone=form.phone.data.strip(), role=ROLE_PATIENT)
             patient.set_password(form.password.data)
             db.session.add(patient)
+            
+            # Check if a clerk has already created a patient file for this ID
+            existing_file = PatientFile.query.filter_by(id_number=id_num).first()
+            if existing_file:
+                existing_file.patient_id = patient.id
+                
             db.session.commit()
             log_action(patient, 'register', target=patient.id_number)
             flash('Your patient account is ready. Please log in.', 'success')
             return redirect(url_for('login'))
+    elif request.method == 'POST':
+        flash('Please correct the errors in the form.', 'danger')
     return render_template('register.html', form=form)
 
 @app.route('/dashboard')
@@ -141,6 +152,9 @@ def add_user():
             log_action(current_user, 'create_user', target=new_user.id_number, details=f'Role={new_user.role}')
             flash('New user has been added successfully.', 'success')
             return redirect(url_for('users'))
+    elif request.method == 'POST':
+        # If form validation fails, flash a general error message
+        flash('Please correct the errors in the form.', 'danger')
     return render_template('add_user.html', form=form)
 
 @app.route('/profile/<int:user_id>')
@@ -181,14 +195,15 @@ def patients():
 def create_patient_file():
     form = PatientFileForm()
     if form.validate_on_submit():
-        patient_user = User.query.filter_by(id_number=form.id_number.data.strip(), role=ROLE_PATIENT).first()
-        if not patient_user:
-            flash('A patient account must exist before creating a patient file. Ask the patient to register or create a patient user.', 'warning')
+        id_num = form.id_number.data.strip()
+        if PatientFile.query.filter_by(id_number=id_num).first():
+            flash('A patient file with this ID number already exists.', 'warning')
             return render_template('create_patient.html', form=form)
-        if patient_user.patient_file:
-            flash('This patient already has a file.', 'warning')
-            return render_template('create_patient.html', form=form)
-        new_file = PatientFile(patient_id=patient_user.id, id_number=form.id_number.data.strip(), name=form.name.data.strip(),
+            
+        patient_user = User.query.filter_by(id_number=id_num, role=ROLE_PATIENT).first()
+        
+        new_file = PatientFile(patient_id=patient_user.id if patient_user else None, 
+                               id_number=id_num, name=form.name.data.strip(),
                                contact=form.contact.data.strip(), email=form.email.data.strip() if form.email.data else None,
                                address=form.address.data.strip(), emergency_contact=form.emergency_contact.data.strip(),
                                history=form.history.data.strip(), created_by_id=current_user.id)
@@ -197,6 +212,8 @@ def create_patient_file():
         log_action(current_user, 'create_patient_file', target=new_file.id_number)
         flash('Patient file created successfully.', 'success')
         return redirect(url_for('patient_detail', file_id=new_file.id))
+    elif request.method == 'POST':
+        flash('Please correct the errors in the form.', 'danger')
     return render_template('create_patient.html', form=form)
 
 @app.route('/patients/<int:file_id>', methods=['GET', 'POST'])

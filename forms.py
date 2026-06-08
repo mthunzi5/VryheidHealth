@@ -1,7 +1,7 @@
 from flask_wtf import FlaskForm
 from wtforms import StringField, PasswordField, SubmitField, TextAreaField, SelectField, BooleanField, DateTimeLocalField
-from wtforms.validators import DataRequired, Email, EqualTo, Length, Optional
-from models import ROLE_CHOICES
+from wtforms.validators import DataRequired, Email, EqualTo, Length, Optional, ValidationError
+from models import ROLE_CHOICES, SPECIALTY_CHOICES, ROLE_DOCTOR
 
 class LoginForm(FlaskForm):
     login_id = StringField('ID Number or Email', validators=[DataRequired(), Length(max=120)])
@@ -23,11 +23,16 @@ class UserForm(FlaskForm):
     name = StringField('Full Name', validators=[DataRequired(), Length(max=120)])
     email = StringField('Email', validators=[Optional(), Email(), Length(max=120)])
     phone = StringField('Phone', validators=[Optional(), Length(max=32)])
-    role = SelectField('Role', choices=ROLE_CHOICES, validators=[DataRequired()])
-    specialty = StringField('Doctor Specialty', validators=[Optional(), Length(max=120)])
+    role = SelectField('Role', choices=ROLE_CHOICES, validators=[DataRequired()], coerce=str)
+    specialty = SelectField('Doctor Specialty', choices=SPECIALTY_CHOICES, validators=[Optional()], coerce=str)
     password = PasswordField('Password', validators=[DataRequired(), Length(min=6)])
     password2 = PasswordField('Confirm Password', validators=[DataRequired(), EqualTo('password')])
     submit = SubmitField('Add User')
+
+    def validate_specialty(self, field):
+        if self.role.data == ROLE_DOCTOR and not field.data:
+            raise ValidationError('Doctors must select a specialty.')
+
 
 class PatientFileForm(FlaskForm):
     id_number = StringField('Patient ID Number', validators=[DataRequired(), Length(max=64)])

@@ -1,11 +1,8 @@
 __pycache__/
-*.py[cod]
-*$py.class
-.venv/
-venv/
-ENV/
-.env
+*.pyc
+instance/
+.mycare.db
 mycare.db
-.pytest_cache/
+.env
+.venv/
 .vscode/
-.idea/
