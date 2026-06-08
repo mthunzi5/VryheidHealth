@@ -1,0 +1,11 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+ENV/
+.env
+mycare.db
+.pytest_cache/
+.vscode/
+.idea/

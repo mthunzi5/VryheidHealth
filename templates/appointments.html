@@ -1,0 +1,110 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if section == 'patient' %}
+    <div class="row">
+      <div class="col-lg-6">
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title"><i class="bi bi-calendar-plus"></i> Request Appointment</h5>
+          </div>
+          <div class="card-body">
+            <form method="post">
+              {{ form.hidden_tag() }}
+              <div class="mb-3">
+                {{ form.doctor_id.label(class='form-label') }}
+                {{ form.doctor_id(class='form-select') }}
+              </div>
+              <div class="mb-3">
+                {{ form.date_time.label(class='form-label') }}
+                {{ form.date_time(class='form-control', placeholder='e.g., June 15, 2026 at 2:00 PM') }}
+              </div>
+              <div class="mb-3">
+                {{ form.reason.label(class='form-label') }}
+                {{ form.reason(class='form-control', rows='3') }}
+              </div>
+              {{ form.submit(class='btn btn-primary w-100') }}
+            </form>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="card mb-4">
+          <div class="card-header">
+            <h5 class="card-title"><i class="bi bi-calendar-check"></i> Your Appointments</h5>
+          </div>
+          <div class="card-body">
+            {% include 'partials/appointment_list.html' %}
+          </div>
+        </div>
+      </div>
+    </div>
+  {% elif section == 'clerk' %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-hourglass-split"></i> Pending Appointment Requests</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Date/Time</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if appointments %}
+              {% for appointment in appointments %}
+                <tr>
+                  <td>{{ appointment.patient.name }}</td>
+                  <td>{{ appointment.doctor.name }}</td>
+                  <td>{{ appointment.date_time }}</td>
+                  <td><span class="badge badge-{{ appointment.status }}">{{ appointment.status }}</span></td>
+                  <td><a href="{{ url_for('appointment_detail', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-primary">Review</a></td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No pending requests.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% else %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-calendar"></i> Appointments</h5>
+      </div>
+      <div class="table-responsive">
+        <table class="table table-hover mb-0">
+          <thead>
+            <tr>
+              <th>Date/Time</th>
+              <th>Patient</th>
+              <th>Doctor</th>
+              <th>Status</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            {% if appointments %}
+              {% for appointment in appointments %}
+                <tr>
+                  <td>{{ appointment.date_time }}</td>
+                  <td>{{ appointment.patient.name }}</td>
+                  <td>{{ appointment.doctor.name }} ({{ appointment.doctor.specialty or 'General' }})</td>
+                  <td><span class="badge badge-{{ appointment.status }}">{{ appointment.status }}</span></td>
+                  <td><a href="{{ url_for('appointment_detail', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+                </tr>
+              {% endfor %}
+            {% else %}
+              <tr><td colspan="5" class="text-center text-muted py-4">No appointments to display.</td></tr>
+            {% endif %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

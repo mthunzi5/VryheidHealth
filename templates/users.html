@@ -1,0 +1,37 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="card-title"><i class="bi bi-people-fill"></i> User Management</h5>
+      <a href="{{ url_for('add_user') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Add User</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th><i class="bi bi-shield-lock"></i> Role</th>
+            <th><i class="bi bi-person"></i> Name</th>
+            <th><i class="bi bi-hash"></i> ID</th>
+            <th><i class="bi bi-envelope"></i> Email</th>
+            <th><i class="bi bi-telephone"></i> Phone</th>
+            <th><i class="bi bi-briefcase"></i> Specialty</th>
+            <th><i class="bi bi-link-45deg"></i> Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for user in users %}
+            <tr>
+              <td><span class="badge" style="background: #0066cc;">{{ user.role | replace('_', ' ') | title }}</span></td>
+              <td>{{ user.name }}</td>
+              <td><code>{{ user.id_number }}</code></td>
+              <td>{{ user.email or '—' }}</td>
+              <td>{{ user.phone or '—' }}</td>
+              <td>{{ user.specialty or '—' }}</td>
+              <td><a href="{{ url_for('profile', user_id=user.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a></td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

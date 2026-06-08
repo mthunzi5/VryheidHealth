@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card mb-4">
+    <div class="card-header d-flex justify-content-between align-items-center">
+      <h5 class="card-title"><i class="bi bi-person-heart"></i> Patient Files</h5>
+      {% if current_user.is_clerk() or current_user.is_tech() %}
+        <a href="{{ url_for('create_patient_file') }}" class="btn btn-primary btn-sm"><i class="bi bi-plus-circle"></i> Create File</a>
+      {% endif %}
+    </div>
+    <div class="card-body">
+      <form method="post" class="mb-4">
+        {{ form.hidden_tag() }}
+        <div class="input-group">
+          {{ form.query(class='form-control', placeholder='Search by patient ID or name...') }}
+          {{ form.submit(class='btn btn-outline-secondary', value='Search') }}
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div class="card">
+    <div class="table-responsive">
+      <table class="table table-hover mb-0">
+        <thead>
+          <tr>
+            <th><i class="bi bi-hash"></i> ID</th>
+            <th><i class="bi bi-person"></i> Name</th>
+            <th><i class="bi bi-telephone"></i> Contact</th>
+            <th><i class="bi bi-calendar"></i> Created</th>
+            <th><i class="bi bi-link-45deg"></i> Action</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% if patients %}
+            {% for patient in patients %}
+              <tr>
+                <td><code>{{ patient.id_number }}</code></td>
+                <td>{{ patient.name }}</td>
+                <td>{{ patient.contact or '—' }}</td>
+                <td>{{ patient.created_at.strftime('%b %d, %Y') }}</td>
+                <td><a href="{{ url_for('patient_detail', file_id=patient.id) }}" class="btn btn-sm btn-outline-primary"><i class="bi bi-eye"></i> View</a></td>
+              </tr>
+            {% endfor %}
+          {% else %}
+            <tr>
+              <td colspan="5" class="text-center text-muted py-4">No patient files found.</td>
+            </tr>
+          {% endif %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}

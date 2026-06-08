@@ -1,0 +1,32 @@
+{% if appointments %}
+  <div class="table-responsive">
+    <table class="table table-sm table-hover mb-0">
+      <thead>
+        <tr>
+          <th>Date/Time</th>
+          <th>{% if appointment and appointment.patient_id == current_user.id %}Doctor{% else %}Patient{% endif %}</th>
+          <th>Status</th>
+          <th>Action</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for appointment in appointments %}
+          <tr>
+            <td>{{ appointment.date_time }}</td>
+            <td>
+              {% if appointment.patient_id == current_user.id %}
+                Dr. {{ appointment.doctor.name }}
+              {% else %}
+                {{ appointment.patient.name }}
+              {% endif %}
+            </td>
+            <td><span class="badge badge-{{ appointment.status }}">{{ appointment.status }}</span></td>
+            <td><a href="{{ url_for('appointment_detail', appointment_id=appointment.id) }}" class="btn btn-sm btn-outline-primary">Details</a></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% else %}
+  <p class="text-muted">No appointments found.</p>
+{% endif %}

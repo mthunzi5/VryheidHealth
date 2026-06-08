@@ -1,0 +1,136 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if section == 'patient' %}
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-speedometer2"></i> Patient Dashboard</h5>
+      </div>
+      <div class="card-body">
+        <p>Welcome back, <strong>{{ current_user.name }}</strong>. Manage your health records and appointments.</p>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <a href="{{ url_for('patients') }}" class="btn btn-primary btn-lg w-100"><i class="bi bi-file-medical"></i> My Patient File</a>
+      </div>
+      <div class="col-md-6">
+        <a href="{{ url_for('appointments') }}" class="btn btn-success btn-lg w-100"><i class="bi bi-calendar-plus"></i> Book Appointment</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-calendar-check"></i> Your Recent Appointments</h5>
+      </div>
+      <div class="card-body">
+        {% include 'partials/appointment_list.html' %}
+      </div>
+    </div>
+
+  {% elif section == 'doctor' %}
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-stethoscope"></i> Doctor Dashboard</h5>
+      </div>
+      <div class="card-body">
+        <p>Welcome, Dr. <strong>{{ current_user.name }}</strong>. Search patient files and manage your appointments.</p>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <a href="{{ url_for('patients') }}" class="btn btn-primary btn-lg w-100"><i class="bi bi-search"></i> Search Patient Files</a>
+      </div>
+      <div class="col-md-6">
+        <a href="{{ url_for('appointments') }}" class="btn btn-info btn-lg w-100"><i class="bi bi-calendar"></i> Your Appointments</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-calendar-check"></i> Scheduled Appointments</h5>
+      </div>
+      <div class="card-body">
+        {% include 'partials/appointment_list.html' %}
+      </div>
+    </div>
+
+  {% elif section == 'clerk' %}
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-clipboard-check"></i> Admin Clerk Dashboard</h5>
+      </div>
+      <div class="card-body">
+        <p>Manage patient records and verify appointment requests.</p>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-md-6">
+        <a href="{{ url_for('create_patient_file') }}" class="btn btn-primary btn-lg w-100"><i class="bi bi-plus-circle"></i> Create Patient File</a>
+      </div>
+      <div class="col-md-6">
+        <a href="{{ url_for('appointments') }}" class="btn btn-warning btn-lg w-100"><i class="bi bi-hourglass-split"></i> Pending Requests</a>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-hourglass-split"></i> Pending Appointment Requests</h5>
+      </div>
+      <div class="card-body">
+        {% include 'partials/appointment_list.html' %}
+      </div>
+    </div>
+
+  {% elif section == 'president' %}
+    <div class="card mb-4">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-graph-up"></i> Hospital President Dashboard</h5>
+      </div>
+      <div class="card-body">
+        <p>Overview of hospital operations, reports, and analytics.</p>
+      </div>
+    </div>
+    <div class="row mb-4">
+      <div class="col-md-3">
+        <div class="stat-card">
+          <strong>{{ total_users }}</strong>
+          <span><i class="bi bi-people"></i> Total Users</span>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <strong>{{ total_patients }}</strong>
+          <span><i class="bi bi-person-heart"></i> Patients</span>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <strong>{{ total_appointments }}</strong>
+          <span><i class="bi bi-calendar-check"></i> Appointments</span>
+        </div>
+      </div>
+      <div class="col-md-3">
+        <div class="stat-card">
+          <strong>{{ total_notes }}</strong>
+          <span><i class="bi bi-file-text"></i> Clinical Notes</span>
+        </div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-book"></i> Recent System Activity</h5>
+      </div>
+      <div class="card-body">
+        <a href="{{ url_for('logs') }}" class="btn btn-secondary"><i class="bi bi-arrow-right"></i> View Full Audit Logs</a>
+      </div>
+    </div>
+
+  {% else %}
+    <div class="card">
+      <div class="card-header">
+        <h5 class="card-title"><i class="bi bi-gear"></i> System Administrator Dashboard</h5>
+      </div>
+      <div class="card-body">
+        <p>Manage system users and hospital workflows.</p>
+        <a href="{{ url_for('users') }}" class="btn btn-primary"><i class="bi bi-people-fill"></i> Manage Users</a>
+      </div>
+    </div>
+  {% endif %}
+{% endblock %}

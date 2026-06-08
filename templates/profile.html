@@ -1,0 +1,52 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row">
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-header">
+          <h5 class="card-title"><i class="bi bi-person-circle"></i> User Profile</h5>
+        </div>
+        <div class="card-body">
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label"><strong>Name</strong></label>
+              <p>{{ user.name }}</p>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label"><strong>Role</strong></label>
+              <p><span class="badge" style="background: #0066cc;">{{ user.role | replace('_', ' ') | title }}</span></p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label"><strong>ID Number</strong></label>
+              <p><code>{{ user.id_number }}</code></p>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label"><strong>Email</strong></label>
+              <p>{{ user.email or '—' }}</p>
+            </div>
+          </div>
+          <div class="row mb-3">
+            <div class="col-md-6">
+              <label class="form-label"><strong>Phone</strong></label>
+              <p>{{ user.phone or '—' }}</p>
+            </div>
+            <div class="col-md-6">
+              <label class="form-label"><strong>Member Since</strong></label>
+              <p>{{ user.created_at.strftime('%B %d, %Y') }}</p>
+            </div>
+          </div>
+          {% if user.specialty %}
+            <div class="row mb-3">
+              <div class="col-md-12">
+                <label class="form-label"><strong>Specialty</strong></label>
+                <p>{{ user.specialty }}</p>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

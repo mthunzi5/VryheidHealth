@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="row justify-content-center">
+    <div class="col-lg-6">
+      <div class="card border-danger">
+        <div class="card-header bg-danger text-white">
+          <h5 class="card-title mb-0"><i class="bi bi-exclamation-triangle-fill"></i> Delete Patient File - Authorization Required</h5>
+        </div>
+        <div class="card-body">
+          <div class="alert alert-warning mb-4">
+            <strong>Warning:</strong> This action is <strong>permanent and cannot be undone.</strong> All patient data will be permanently removed from the system.
+          </div>
+          <div class="mb-4 p-3 bg-light rounded">
+            <p class="mb-1"><strong>Patient:</strong> {{ file.name }}</p>
+            <p class="mb-0"><strong>ID:</strong> <code>{{ file.id_number }}</code></p>
+          </div>
+          <form method="post" novalidate>
+            {{ form.hidden_tag() }}
+            <div class="mb-3">
+              {{ form.delete_password.label(class='form-label') }}
+              {{ form.delete_password(class='form-control', placeholder='Enter the admin deletion code') }}
+              <small class="form-text text-muted">Only authorized administrators have this code.</small>
+            </div>
+            <div class="d-grid gap-2">
+              {{ form.submit(class='btn btn-danger btn-lg') }}
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+{% endblock %}

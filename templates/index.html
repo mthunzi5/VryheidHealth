@@ -1,0 +1,111 @@
+{% extends 'base.html' %}
+{% block content %}
+  {% if not current_user.is_authenticated %}
+  <!-- Hero Section -->
+  <div class="hero">
+    <h1><i class="bi bi-hospital-fill"></i> Welcome to MyCare Hospital</h1>
+    <p>Secure, modern patient management for the 21st century healthcare system.</p>
+    <div class="mt-4">
+      <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-3">Sign Up as Patient</a>
+      <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg">Sign In</a>
+    </div>
+  </div>
+
+  <!-- Hospital Information -->
+  <div class="hospital-info-container">
+    <!-- General Information -->
+    <div class="info-card">
+      <h5><i class="bi bi-info-circle"></i> General Information</h5>
+      <p><strong>Hospital Name:</strong> MyCare Medical Center</p>
+      <p><strong>Address:</strong> 123 Healthcare Avenue, Medical City, MC 12345</p>
+      <p><strong>Phone:</strong> <a href="tel:+256123456789">+256 (123) 456-789</a></p>
+      <p><strong>Email:</strong> <a href="mailto:info@mycare.com">info@mycare.com</a></p>
+      <p><strong>Website:</strong> <a href="#">www.mycare.com</a></p>
+    </div>
+
+    <!-- Emergency Services -->
+    <div class="info-card" style="border-left: 4px solid #dc3545;">
+      <h5><i class="bi bi-exclamation-triangle-fill" style="color: #dc3545;"></i> Emergency Services</h5>
+      <p><strong>24/7 Emergency Line:</strong></p>
+      <p style="font-size: 1.25rem; color: #dc3545; font-weight: 700;">+256 911</p>
+      <p><strong>Ambulance:</strong> <a href="tel:+256900-AMBULANCE">+256 900-AMBULANCE</a></p>
+      <p><strong>Poison Control:</strong> <a href="tel:+256200">+256 200</a></p>
+      <p class="mt-2"><em>For life-threatening emergencies, always dial 911 first.</em></p>
+    </div>
+
+    <!-- Operating Hours -->
+    <div class="info-card">
+      <h5><i class="bi bi-clock"></i> Operating Hours</h5>
+      <p><strong>Outpatient Clinic:</strong> Mon-Fri 08:00 - 18:00</p>
+      <p><strong>Emergency Department:</strong> 24/7 Open</p>
+      <p><strong>Laboratory:</strong> Mon-Fri 07:00 - 17:00</p>
+      <p><strong>Pharmacy:</strong> Mon-Fri 08:00 - 18:00, Sat-Sun 09:00 - 14:00</p>
+      <p class="mt-2"><strong>Current Time:</strong></p>
+      <p class="live-clock">--:--:--</p>
+    </div>
+  </div>
+
+  <!-- Quick Tips -->
+  <div class="tips-container">
+    <h5><i class="bi bi-lightbulb"></i> Health & Safety Tips</h5>
+    <ul class="tips-list">
+      <li>Always bring your ID and insurance card when visiting the hospital.</li>
+      <li>Schedule regular check-ups to maintain good health and catch issues early.</li>
+      <li>Keep your medical records updated and accessible to your healthcare providers.</li>
+      <li>Maintain a healthy lifestyle with regular exercise and balanced nutrition.</li>
+      <li>In case of emergency, provide clear information about symptoms and allergies.</li>
+      <li>Follow your doctor's prescriptions and recommendations carefully.</li>
+      <li>Attend all scheduled appointments and inform the hospital about cancellations.</li>
+      <li>Use the online patient portal to track your health records and appointments.</li>
+    </ul>
+  </div>
+
+  <!-- Departments Showcase -->
+  <div class="row mt-5">
+    <h3 class="mb-4">Our Departments</h3>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-heart-pulse" style="font-size: 2.5rem; color: #dc3545;"></i>
+          <h5 class="card-title mt-3">Cardiology</h5>
+          <p class="card-text">Heart and cardiovascular health specialists.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-lungs" style="font-size: 2.5rem; color: #17a2b8;"></i>
+          <h5 class="card-title mt-3">Respiratory</h5>
+          <p class="card-text">Lung and respiratory system care.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-hospital-fill" style="font-size: 2.5rem; color: #28a745;"></i>
+          <h5 class="card-title mt-3">Orthopedics</h5>
+          <p class="card-text">Bone and joint specialists.</p>
+        </div>
+      </div>
+    </div>
+    <div class="col-md-3 mb-4">
+      <div class="card h-100">
+        <div class="card-body text-center">
+          <i class="bi bi-capsule" style="font-size: 2.5rem; color: #ffc107;"></i>
+          <h5 class="card-title mt-3">Pharmacy</h5>
+          <p class="card-text">Medication and prescription services.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  {% else %}
+  <!-- Authenticated User Dashboard Redirect -->
+  <div class="alert alert-info" role="alert">
+    <i class="bi bi-info-circle"></i> You are logged in as <strong>{{ current_user.name }}</strong>. 
+    <a href="{{ url_for('dashboard') }}" class="alert-link">Go to Dashboard</a>
+  </div>
+  {% endif %}
+{% endblock %}

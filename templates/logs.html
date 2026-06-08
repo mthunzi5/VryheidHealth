@@ -1,0 +1,32 @@
+{% extends 'base.html' %}
+{% block content %}
+  <div class="card">
+    <div class="card-header">
+      <h5 class="card-title"><i class="bi bi-book"></i> Audit Logs - System Activity</h5>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-sm table-hover mb-0">
+        <thead>
+          <tr>
+            <th><i class="bi bi-calendar"></i> Date/Time</th>
+            <th><i class="bi bi-person"></i> User</th>
+            <th><i class="bi bi-lightning"></i> Action</th>
+            <th><i class="bi bi-box-fill"></i> Target</th>
+            <th><i class="bi bi-file-text"></i> Details</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for item in entries %}
+            <tr>
+              <td>{{ item.created_at.strftime('%b %d, %Y %H:%M:%S') }}</td>
+              <td><strong>{{ item.user.name }}</strong></td>
+              <td><span class="badge bg-info">{{ item.action | replace('_', ' ') | title }}</span></td>
+              <td><code>{{ item.target or '—' }}</code></td>
+              <td><small>{{ item.details or '—' }}</small></td>
+            </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+{% endblock %}
